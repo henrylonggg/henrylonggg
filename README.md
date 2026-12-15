@@ -8,6 +8,9 @@
 <a href="https://getstockeval.com" target="_blank">
   <img src="https://img.shields.io/badge/Eval_Platform-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Eval Platform" />
 </a>
+<a href="https://claude.ai/artifact/DjSjrJzhHeSVtjETQNUKpw" target="_blank">
+  <img src="https://img.shields.io/badge/Parlo_Platform-6C5CE7?style=for-the-badge&logo=claude&logoColor=white" alt="Parlo Platform" />
+</a>
 <a href="https://www.linkedin.com/in/josephlong1118" target="_blank">
   <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
 </a>
@@ -19,7 +22,8 @@
 
 ---
 
-## Overview & Live Application
+<details open>
+<summary><h2>📈 Eval — AI Stock Evaluator</h2></summary>
 
 ### What is **Eval**?
 **Eval** ([getstockeval.com](https://getstockeval.com)) is a full-stack financial analytics web app built with **Node.js, Express, React (JSX), SQL, Clerk, and OpenAI**. Instead of making users comb through messy financial statements and noisy market news, **Eval** pulls raw market data and summarizes it into a clear **0–99 Stock Score** using 40+ key metrics.
@@ -33,9 +37,7 @@
 - **Accurate AI Assistant:** Integrates OpenAI models directly with structured SQL tables, letting users ask natural language questions with zero hallucination.
 - **CSV Portfolio Parser:** Lets users upload trade files to track profit/loss (realized/unrealized P&L) and calculate a total portfolio health score.
 
----
-
-## Codebase Architecture
+### Codebase Architecture
 
 | Layer | Environment | Tech Stack | Responsibilities |
 | :--- | :--- | :--- | :--- |
@@ -48,9 +50,7 @@
 | **AI Integration** | Render & Node | JavaScript, OpenAI API | Injects structured SQL database tables directly into AI prompts to prevent hallucination. |
 | **Setup & Config** | Runtime | NPM | • `package.json`: Project dependencies and scripts.<br/>• `.env`: Secure credentials (Clerk keys, API credentials, database URIs). |
 
----
-
-## Core Platform Features
+### Core Platform Features
 
 | Feature Module | UI Element | System Capabilities |
 | :--- | :--- | :--- |
@@ -62,9 +62,7 @@
 | **Stock Comparison** | **Side-by-Side Matrix** | • Compare multiple stocks against industry peers.<br/>• Highlights key differences in profitability, debt, and valuation. |
 | **Market Intelligence** | **News Sentiment** | • Real-time market headline sentiment tracking.<br/>• Tracks buying vs. selling trends and price momentum updates. |
 
----
-
-## Database Architecture & Scaling
+### Database Architecture & Scaling
 
 Calling external APIs on every search limits capacity to **~5 active users** before hitting strict rate limits. **Eval** solves this with an offline batching layer:
 
@@ -85,3 +83,87 @@ Calling external APIs on every search limits capacity to **~5 active users** bef
                             │
                             ▼ (Serves thousands of concurrent users instantly)
                      [ CLIENTS & UI ]
+```
+
+</details>
+
+---
+
+<details>
+<summary><h2>🧭 Parlo — Agentic AI Job Search Platform</h2></summary>
+
+<br/>
+
+<a href="https://claude.ai/artifact/DjSjrJzhHeSVtjETQNUKpw" target="_blank">
+  <img src="https://img.shields.io/badge/Live_Application-6C5CE7?style=for-the-badge&logo=claude&logoColor=white" alt="Parlo Live Application" />
+</a>
+
+### What is **Parlo**?
+**Parlo** ([open the live app](https://claude.ai/artifact/DjSjrJzhHeSVtjETQNUKpw)) is an AI-run job search command center built as a single-page application, backed by a live Google Sheet as its system of record and Claude's own agentic AI runtime (`sample`, `mcp`, `db`) for scoring, document storage, email reading, and live web search. Instead of manually tracking applications in a spreadsheet and guessing whether a resume is a good fit, Parlo scores every job 0–99 against your resume, visualizes your whole pipeline on a map and calendar, reads your inbox for you, and finds new postings on the open web — while keeping every consequential action gated behind your explicit approval.
+
+### Key System Capabilities
+- **Agentic Multi-Bot Architecture:** Five purpose-built AI bots — **Docket, Atlas, Scout, Quant, Vault** — each own one slice of the job search and share one dataset, so nothing has to be re-entered between them.
+- **Live Spreadsheet as System of Record:** Every application is a row in a connected Google Sheet, read and written directly through Claude's Google Sheets integration — no separate backend database to keep in sync.
+- **AI Match Scoring Engine:** An 8-factor weighted rubric (experience, seniority, skills, certifications, education, domain fit, keywords, location) scores every job 0–99, bucketed into a 4-tier color scale (red/grey/green/blue), with itemized requirement-by-requirement reasoning and concrete next steps to raise the score.
+- **Cached, Re-Runnable Scoring:** Every scored job's posting text is cached, so updating your resume lets you bulk-recompute every score at once — except jobs you've already applied to, whose scores stay locked permanently.
+- **Inbox Intelligence:** Reads full email bodies (not just previews) from your inbox and matches them against your tracked companies, catching confirmations sent from an ATS's own domain (Greenhouse, Lever, Workday) rather than the company's.
+- **Live Web Job Search:** Searches the open web in real time for currently-open postings matching your stated role and location preferences, checked against your resume, surfaced as clickable links you add to your tracker with one click.
+- **Geographic & Timeline Visualization:** An interactive, zoomable US map plots every application by location (color-coded by best score), alongside a full calendar view of applied/response/interview dates.
+- **Document Vault:** Stores your master resume, ready to reference or re-download at any time, and triggers bulk rescoring when it's updated.
+
+### Codebase Architecture
+
+| Layer | Environment | Tech Stack | Responsibilities |
+| :--- | :--- | :--- | :--- |
+| **Frontend & UI** | Claude Artifact Runtime | Vanilla JavaScript, HTML5, CSS3 (single-file SPA) | Renders all five bot panels, the animated home screen, and every interactive view (map, calendar, tables) from one self-contained `index.html` — no build step, no framework. |
+| **System of Record** | Google Sheets (via MCP) | Google Sheets API | Every application row (company, title, dates, score, skills, location) lives in a live, user-owned spreadsheet, read/written directly through `get_values`/`update_values`/`append_values`/`update_formulas`. |
+| **Document & Cache Store** | Claude `db` capability | Document/collection store | Caches the master resume and full job-posting text (for bulk rescoring) outside the spreadsheet's column limits. |
+| **AI Scoring & Generation** | Claude `sample` capability | Claude LLM (text + optional images + live web search) | Powers Quant's match scoring, Scout's inbox-matching fallback, and Scout's web job search — every call returns structured JSON, never free-form prose the app has to parse loosely. |
+| **Email Integration** | Gmail (via MCP) | Gmail API | Scout reads full thread bodies from the connected inbox to match confirmations against tracked companies. |
+
+### Core Platform Features
+
+| Bot | Role | System Capabilities |
+| :--- | :--- | :--- |
+| **Docket** | Application Tracker | Central editable table — company, title, location, skills tags, dates, and score for every application; CSV export; auto-stamped formulas for response/interview timing. |
+| **Atlas** | Visualization Layer | Zoomable/pannable US map of every application (pinch, wheel, and drag support), color-coded by best score; skill-tag filtering; full interview/response calendar. |
+| **Scout** | Inbox Watcher & Job Finder | Reads today's full inbox against tracked companies (catching ATS-domain confirmations); separately, searches the live web for real open postings matching a stated role/location, each with a working link. |
+| **Quant** | AI Match Scoring | 8-factor weighted 0–99 score with a 4-tier color rating, itemized requirement checklist, strengths/gaps, and specific improvement suggestions; rescoring locks once you've applied. |
+| **Vault** | Document Library | Stores the master resume, exposes it to Quant for scoring, and triggers bulk rescoring across the whole tracker when it's updated. |
+
+### Human-in-the-Loop Design
+
+Parlo is built so the AI proposes and the person decides — nowhere does it act irreversibly on its own:
+
+- **Scoring is advisory, not automatic.** Quant never submits, rejects, or files an application — it produces a number and a rationale, and you decide what to do with it.
+- **Nothing from research is added silently.** Scout's web search results and inbox matches are surfaced for review — a job only enters the tracker when you click "Add to tracker," never automatically.
+- **Scores lock once you've acted.** The moment you mark a job as applied, its score is frozen — a later resume update or scoring-algorithm change can never retroactively alter a decision you've already made.
+- **Explicit ethical guardrails on the scoring logic.** Quant's prompt is built to use only facts with a legitimate bearing on job fit (experience, skills, location, work authorization); demographic characteristics are deliberately excluded from the scoring input entirely, by design.
+
+### How It All Runs Together
+
+```text
+                     [ GOOGLE SHEET: system of record ]
+                                    │
+              ┌─────────────────────┼─────────────────────┐
+              │                     │                     │
+        [ DOCKET ]             [ ATLAS ]              [ SCOUT ]
+     reads/writes every      visualizes every      reads inbox +
+     application row         row on a map/calendar  searches the web
+              │                     │                     │
+              └─────────────────────┼─────────────────────┘
+                                    │
+                         [ QUANT: AI scoring engine ]
+                  resume + posting → 8-factor 0-99 score
+                                    │
+                               [ VAULT ]
+                        stores master resume,
+                          feeds Quant's scoring
+                                    │
+                                    ▼
+                         [ YOU: final decision-maker ]
+```
+
+Every bot reads from and writes back to the same Google Sheet, so there's one source of truth no matter which panel you're in — Atlas's map is never stale relative to Docket's table, and a score Quant computes shows up everywhere else instantly. The AI layer (Claude's `sample` capability) is the one thing every bot shares underneath, but each bot prompts it for a narrow, specific job and demands structured output — nothing freeform, nothing the app has to guess at.
+
+</details>
