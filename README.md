@@ -1,6 +1,6 @@
 <div align="center">
 
-# **Henry Long**
+# **Joseph (Henry) Long**
 ### **B.S. MIS & Applied AI @ University of Delaware**
 
 <br/>
