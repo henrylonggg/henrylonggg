@@ -5,6 +5,10 @@
 
 <br/>
 
+I build AI that does the boring analysis so people don't have to: **Eval** scores any stock 0–99 from 40+ real metrics, and **Parlo** is a 5-agent AI system that tracks, scores, and hunts down my job applications for me.
+
+<br/>
+
 <a href="https://getstockeval.com" target="_blank">
   <img src="https://img.shields.io/badge/Eval_Platform-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Eval Platform" />
 </a>
@@ -24,6 +28,8 @@
 
 <details open>
 <summary><h2>📈 Eval — AI Stock Evaluator</h2></summary>
+
+> ⚠️ **Note:** My third-party stock data subscription is currently paused, so live scores and metrics may not reflect current market data. The app and its architecture are fully functional — the numbers you'll see are just a snapshot from before the subscription was canceled, not real-time.
 
 ### What is **Eval**?
 **Eval** ([getstockeval.com](https://getstockeval.com)) is a full-stack financial analytics web app built with **Node.js, Express, React (JSX), SQL, Clerk, and OpenAI**. Instead of making users comb through messy financial statements and noisy market news, **Eval** pulls raw market data and summarizes it into a clear **0–99 Stock Score** using 40+ key metrics.
@@ -92,14 +98,10 @@ Calling external APIs on every search limits capacity to **~5 active users** bef
 <details>
 <summary><h2>🧭 Parlo — Agentic AI Job Search Platform</h2></summary>
 
-<br/>
-
-<a href="https://claude.ai/artifact/DjSjrJzhHeSVtjETQNUKpw" target="_blank">
-  <img src="https://img.shields.io/badge/Live_Application-6C5CE7?style=for-the-badge&logo=claude&logoColor=white" alt="Parlo Live Application" />
-</a>
+> ⚠️ **Note:** Parlo isn't publicly viewable or usable yet. It runs directly against my personal Google Sheet, inbox, and stored resume with no per-user data separation, so opening it to the public right now would mean exposing my real application data rather than giving visitors their own sandbox. I'm keeping it private for security and privacy reasons until it has proper multi-user isolation.
 
 ### What is **Parlo**?
-**Parlo** ([open the live app](https://claude.ai/artifact/DjSjrJzhHeSVtjETQNUKpw)) is an AI-run job search command center built as a single-page application, backed by a live Google Sheet as its system of record and Claude's own agentic AI runtime (`sample`, `mcp`, `db`) for scoring, document storage, email reading, and live web search. Instead of manually tracking applications in a spreadsheet and guessing whether a resume is a good fit, Parlo scores every job 0–99 against your resume, visualizes your whole pipeline on a map and calendar, reads your inbox for you, and finds new postings on the open web — while keeping every consequential action gated behind your explicit approval.
+**Parlo** is an AI-run job search command center built as a single-page application, backed by a live Google Sheet as its system of record and Claude's own agentic AI runtime (`sample`, `mcp`, `db`) for scoring, document storage, email reading, and live web search. Instead of manually tracking applications in a spreadsheet and guessing whether a resume is a good fit, Parlo scores every job 0–99 against your resume, visualizes your whole pipeline on a map and calendar, reads your inbox for you, and finds new postings on the open web — while keeping every consequential action gated behind your explicit approval.
 
 ### Key System Capabilities
 - **Agentic Multi-Bot Architecture:** Five purpose-built AI bots — **Docket, Atlas, Scout, Quant, Vault** — each own one slice of the job search and share one dataset, so nothing has to be re-entered between them.
